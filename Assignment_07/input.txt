@@ -1,0 +1,33 @@
+load "beach.jpg" into beach
+load "mountain.jpg" into mountain
+load "sunset.jpg" into sunset
+
+album vacation = [beach, mountain, sunset]
+
+resize beach 1200 800
+crop beach 100 100
+rotate beach 90
+grayscale beach
+
+resize mountain 1000 700
+blur mountain 3
+
+resize mountain 300 400
+
+resize sunset 1200 800
+grayscale sunset
+
+load "kayak.jpg" into kayak
+add kayak to vacation
+
+if width(beach) > 1000
+    resize beach 800 700
+end
+
+if height(mountain) < 2000
+    resize mountain 400 300
+else
+    if width(sunset) > 100
+        resize sunset 300 300
+    end
+end
